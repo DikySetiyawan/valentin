@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+/* Card */
+.card{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    padding:40px;
+    border-radius:25px;
+    width:90%;
+    max-width:400px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+    z-index:2;
+    animation:fadeIn 2s ease;
+}
+
+h1{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+#nama{
+    font-size:28px;
+    font-weight:bold;
+    color:#ff9bd2;
+    margin-bottom:15px;
+    min-height:40px;
+}
+
+.cursor{
+    display:inline-block;
+    width:3px;
+    background:#ff9bd2;
+    margin-left:5px;
+    animation: blink 1s infinite;
+}
+
+p{
+    font-size:15px;
+    line-height:1.6;
+}
+
+.btn{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:30px;
+    background:#ff9bd2;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0;}
+    100%{opacity:1;}
+}
+
+/* Bintang */
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    animation: twinkle infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* Meteor */
+.meteor{
+    position:absolute;
+    width:2px;
+    height:80px;
+    background: linear-gradient(white, rgba(255,255,255,0));
+    transform: rotate(45deg);
+    animation: fall 1s linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform: translate(0,0) rotate(45deg);
+        opacity:1;
+    }
+    to{
+        transform: translate(-400px,400px) rotate(45deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Happy Valentine ❤️</h1>
+    <div id="nama"></div>
+    <p>
+        Di bawah langit yang sama,  
+        aku menitipkan rindu pada setiap bintang.  
+        Jika malam ini kamu melihat meteor jatuh,  
+        itu adalah doaku yang meluncur cepat  
+        agar kita segera dipertemukan.  
+
+        I love you endlessly 🤍
+    </p>
+    <button class="btn" onclick="playMusic()">Putar Musik 🎵</button>
+</div>
+
+<audio id="music" loop>
+    <source src="banda neira.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ===== GANTI NAMA =====
+let text = "Untuk Kamu, Atika";
+// ======================
+
+let i = 0;
+let speed = 100;
+let namaDiv = document.getElementById("nama");
+
+function typeWriter(){
+    if(i < text.length){
+        namaDiv.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+    } else {
+        namaDiv.innerHTML += '<span class="cursor"></span>';
+    }
+}
+window.onload = typeWriter;
+
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+// Bintang
+for(let i=0;i<120;i++){
+    let star = document.createElement("div");
+    star.className="star";
+    star.style.width = star.style.height = Math.random()*3+"px";
+    star.style.top = Math.random()*100+"vh";
+    star.style.left = Math.random()*100+"vw";
+    star.style.animationDuration = (1+Math.random()*3)+"s";
+    document.body.appendChild(star);
+}
+
+// Meteor random setiap 4–8 detik
+function createMeteor(){
+    let meteor = document.createElement("div");
+    meteor.className="meteor";
+    meteor.style.top = Math.random()*50+"vh";
+    meteor.style.left = Math.random()*100+"vw";
+    document.body.appendChild(meteor);
+
+    setTimeout(()=>{
+        meteor.remove();
+    },1000);
+}
+
+setInterval(()=>{
+    createMeteor();
+}, 4000 + Math.random()*4000);
+
+</script>
+
+</body>
+</html>
